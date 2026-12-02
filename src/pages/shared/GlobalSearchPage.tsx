@@ -4,6 +4,7 @@ import { ChevronRight, Search } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { ContextualHeader } from '@/components/layout/ContextualHeader';
 import { EmptyState } from '@/components/shared/PageStates';
+import { Input } from '@/components/ui/input';
 import { ALBUMS } from '@/data/albums';
 import { PROGRAMS } from '@/data/programs';
 import { TEACHER_RESOURCES } from '@/data/resources';
@@ -113,12 +114,12 @@ export function GlobalSearchPage() {
               className="w-4 h-4 absolute left-md text-light-on-surface-variant"
               aria-hidden="true"
             />
-            <input
+            <Input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search albums, songs, programs..."
-              className="w-full rounded-full pl-3xl pr-md py-md bg-warm-cream border border-cream-border text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:outline-none focus:border-deep-charcoal"
+              className="h-auto rounded-full pl-3xl pr-md py-md bg-warm-cream"
             />
           </div>
         </label>

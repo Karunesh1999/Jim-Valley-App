@@ -1,9 +1,13 @@
 import { useNavigate } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { AppShell } from '@/components/layout/AppShell';
 import { ContextualHeader } from '@/components/layout/ContextualHeader';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useCart } from '@/contexts/CartContext';
 
 const checkoutSchema = z.object({
@@ -20,6 +24,7 @@ export function CheckoutPage() {
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<CheckoutValues>({
@@ -48,57 +53,55 @@ export function CheckoutPage() {
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-xl">
           <section className="flex flex-col gap-md">
             <h2 className="font-headline text-headline-md text-deep-charcoal">Shipping Details</h2>
-            <label className="flex flex-col gap-xs">
-              <span className="font-label text-label-md text-deep-charcoal">
-                Full Name (for autograph)
-              </span>
-              <input
+            <div className="flex flex-col gap-xs">
+              <Label htmlFor="checkout-name">Full Name (for autograph)</Label>
+              <Input
+                id="checkout-name"
                 type="text"
                 placeholder="Recipient name"
                 {...register('fullName')}
-                className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal focus:outline-none focus:border-deep-charcoal"
               />
               {errors.fullName && (
                 <span className="font-body text-body-sm text-error">{errors.fullName.message}</span>
               )}
-            </label>
-            <label className="flex flex-col gap-xs">
-              <span className="font-label text-label-md text-deep-charcoal">Street Address</span>
-              <input
+            </div>
+            <div className="flex flex-col gap-xs">
+              <Label htmlFor="checkout-address">Street Address</Label>
+              <Input
+                id="checkout-address"
                 type="text"
                 placeholder="123 Pacific Ave"
                 {...register('address')}
-                className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal focus:outline-none focus:border-deep-charcoal"
               />
               {errors.address && (
                 <span className="font-body text-body-sm text-error">{errors.address.message}</span>
               )}
-            </label>
+            </div>
           </section>
 
           <section className="flex flex-col gap-md">
             <h2 className="font-headline text-headline-md text-deep-charcoal">Payment Method</h2>
             <div className="bg-warm-cream rounded-md border border-cream-border p-md flex flex-col gap-sm">
-              <label className="flex items-center gap-md cursor-pointer">
-                <input
-                  type="radio"
-                  value="card"
-                  {...register('paymentMethod')}
-                  className="text-deep-charcoal focus:ring-deep-charcoal"
-                />
-                <span className="font-label text-label-lg text-deep-charcoal">
-                  Credit or Debit Card
-                </span>
-              </label>
-              <label className="flex items-center gap-md cursor-pointer">
-                <input
-                  type="radio"
-                  value="paypal"
-                  {...register('paymentMethod')}
-                  className="text-deep-charcoal focus:ring-deep-charcoal"
-                />
-                <span className="font-label text-label-lg text-deep-charcoal">PayPal Checkout</span>
-              </label>
+              <Controller
+                control={control}
+                name="paymentMethod"
+                render={({ field }) => (
+                  <RadioGroup value={field.value} onValueChange={field.onChange}>
+                    <div className="flex items-center gap-md">
+                      <RadioGroupItem value="card" id="pay-card" />
+                      <Label htmlFor="pay-card" className="text-label-lg cursor-pointer">
+                        Credit or Debit Card
+                      </Label>
+                    </div>
+                    <div className="flex items-center gap-md">
+                      <RadioGroupItem value="paypal" id="pay-paypal" />
+                      <Label htmlFor="pay-paypal" className="text-label-lg cursor-pointer">
+                        PayPal Checkout
+                      </Label>
+                    </div>
+                  </RadioGroup>
+                )}
+              />
               <p className="font-body text-body-sm text-light-on-surface-variant">
                 No PayPal account required to pay by credit card. Payment processing is handled externally upon backend integration.
               </p>
@@ -112,13 +115,9 @@ export function CheckoutPage() {
             </div>
           )}
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-md px-xl rounded-full bg-deep-charcoal text-on-deep-charcoal font-label text-label-lg"
-          >
+          <Button type="submit" disabled={isSubmitting} className="w-full">
             Place Order
-          </button>
+          </Button>
         </form>
       </main>
     </AppShell>

@@ -5,6 +5,10 @@ import { z } from 'zod';
 import { Mail } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { ContextualHeader } from '@/components/layout/ContextualHeader';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/contexts/ToastContext';
 
 const contactSchema = z.object({
@@ -52,64 +56,61 @@ export function ContactPage() {
         </section>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-lg">
-          <label className="flex flex-col gap-xs">
-            <span className="font-label text-label-md text-deep-charcoal">Name</span>
-            <input
+          <div className="flex flex-col gap-xs">
+            <Label htmlFor="contact-name">Name</Label>
+            <Input
+              id="contact-name"
               type="text"
               placeholder="Your full name"
               {...register('name')}
-              className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal"
             />
             {errors.name && (
               <span className="font-body text-body-sm text-error">{errors.name.message}</span>
             )}
-          </label>
+          </div>
 
-          <label className="flex flex-col gap-xs">
-            <span className="font-label text-label-md text-deep-charcoal">Email</span>
-            <input
+          <div className="flex flex-col gap-xs">
+            <Label htmlFor="contact-email">Email</Label>
+            <Input
+              id="contact-email"
               type="email"
               placeholder="you@example.com"
               {...register('email')}
-              className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal"
             />
             {errors.email && (
               <span className="font-body text-body-sm text-error">{errors.email.message}</span>
             )}
-          </label>
+          </div>
 
-          <label className="flex flex-col gap-xs">
-            <span className="font-label text-label-md text-deep-charcoal">Subject</span>
-            <input
+          <div className="flex flex-col gap-xs">
+            <Label htmlFor="contact-subject">Subject</Label>
+            <Input
+              id="contact-subject"
               type="text"
               placeholder="Music, School Visit, or Order"
               {...register('subject')}
-              className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal"
             />
             {errors.subject && (
               <span className="font-body text-body-sm text-error">{errors.subject.message}</span>
             )}
-          </label>
+          </div>
 
-          <label className="flex flex-col gap-xs">
-            <span className="font-label text-label-md text-deep-charcoal">Message</span>
-            <textarea
+          <div className="flex flex-col gap-xs">
+            <Label htmlFor="contact-message">Message</Label>
+            <Textarea
+              id="contact-message"
               rows={4}
               placeholder="How can we help?"
               {...register('message')}
-              className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal"
             />
             {errors.message && (
               <span className="font-body text-body-sm text-error">{errors.message.message}</span>
             )}
-          </label>
+          </div>
 
-          <button
-            type="submit"
-            className="w-full py-md px-xl rounded-full bg-deep-charcoal text-on-deep-charcoal font-label text-label-lg"
-          >
+          <Button type="submit" className="w-full">
             Send Message
-          </button>
+          </Button>
         </form>
 
         <section className="bg-warm-cream rounded-md border border-cream-border p-lg flex items-center gap-md">

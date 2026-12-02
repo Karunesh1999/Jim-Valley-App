@@ -4,6 +4,7 @@ import { Heart, Search } from 'lucide-react';
 import { AppShell } from '@/components/layout/AppShell';
 import { ContextualHeader } from '@/components/layout/ContextualHeader';
 import { EmptyState } from '@/components/shared/PageStates';
+import { Input } from '@/components/ui/input';
 import { useToast } from '@/contexts/ToastContext';
 import { TEACHER_RESOURCES } from '@/data/resources';
 import { cn, downloadTextFile } from '@/lib/utils';
@@ -116,12 +117,12 @@ export function TeachersResourcesPage() {
             className="w-4 h-4 absolute left-md text-light-on-surface-variant"
             aria-hidden="true"
           />
-          <input
+          <Input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search lyrics, movements, lesson plans..."
-            className="w-full rounded-full pl-3xl pr-md py-md bg-soft-lavender/60 border border-lavender-border text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:outline-none focus:border-rainbow-purple"
+            className="h-auto rounded-full pl-3xl pr-md py-md bg-soft-lavender/60 border-lavender-border focus:border-rainbow-purple"
           />
         </label>
 

@@ -1,8 +1,19 @@
 import { useNavigate } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { AppShell } from '@/components/layout/AppShell';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/contexts/ToastContext';
 
 const bookingSchema = z.object({
@@ -24,6 +35,7 @@ export function JimValleyBookingPage() {
 
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<BookingValues>({
@@ -56,105 +68,101 @@ export function JimValleyBookingPage() {
 
         {/* Booking Form */}
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-lg">
-          <label className="flex flex-col gap-xs">
-            <span className="font-label text-label-md text-deep-charcoal">Your Name</span>
-            <input
-              type="text"
-              placeholder="Full name"
-              {...register('name')}
-              className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:outline-none focus:border-deep-charcoal"
-            />
+          <div className="flex flex-col gap-xs">
+            <Label htmlFor="jv-name">Your Name</Label>
+            <Input id="jv-name" type="text" placeholder="Full name" {...register('name')} />
             {errors.name && (
               <span className="font-body text-body-sm text-error">{errors.name.message}</span>
             )}
-          </label>
+          </div>
 
-          <div className="grid grid-cols-2 gap-md">
-            <label className="flex flex-col gap-xs">
-              <span className="font-label text-label-md text-deep-charcoal">Email</span>
-              <input
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div className="flex flex-col gap-xs">
+              <Label htmlFor="jv-email">Email</Label>
+              <Input
+                id="jv-email"
                 type="email"
                 placeholder="you@example.com"
                 {...register('email')}
-                className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:outline-none focus:border-deep-charcoal"
               />
               {errors.email && (
                 <span className="font-body text-body-sm text-error">{errors.email.message}</span>
               )}
-            </label>
-            <label className="flex flex-col gap-xs">
-              <span className="font-label text-label-md text-deep-charcoal">Phone</span>
-              <input
+            </div>
+            <div className="flex flex-col gap-xs">
+              <Label htmlFor="jv-phone">Phone</Label>
+              <Input
+                id="jv-phone"
                 type="tel"
                 placeholder="(253) 555-0192"
                 {...register('phone')}
-                className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:outline-none focus:border-deep-charcoal"
               />
-            </label>
+            </div>
           </div>
 
-          <label className="flex flex-col gap-xs">
-            <span className="font-label text-label-md text-deep-charcoal">Event Type</span>
-            <select
-              {...register('eventType')}
-              className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal focus:outline-none focus:border-deep-charcoal"
-            >
-              <option value="Jim Valley Solo Acoustic">Jim Valley Solo Acoustic</option>
-              <option value="The Jim Valley Project (Full Band)">
-                The Jim Valley Project (Full Band)
-              </option>
-              <option value="Festival / Community Concert">Festival / Community Concert</option>
-              <option value="House Concert / Private Event">House Concert / Private Event</option>
-            </select>
-          </label>
-
-          <div className="grid grid-cols-2 gap-md">
-            <label className="flex flex-col gap-xs">
-              <span className="font-label text-label-md text-deep-charcoal">Event Date</span>
-              <input
-                type="date"
-                {...register('eventDate')}
-                className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal focus:outline-none focus:border-deep-charcoal"
-              />
-            </label>
-            <label className="flex flex-col gap-xs">
-              <span className="font-label text-label-md text-deep-charcoal">Est. Audience</span>
-              <input
-                type="number"
-                placeholder="150"
-                {...register('audience')}
-                className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:outline-none focus:border-deep-charcoal"
-              />
-            </label>
+          <div className="flex flex-col gap-xs">
+            <Label htmlFor="jv-event-type">Event Type</Label>
+            <Controller
+              control={control}
+              name="eventType"
+              render={({ field }) => (
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger id="jv-event-type">
+                    <SelectValue placeholder="Select event type" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Jim Valley Solo Acoustic">
+                      Jim Valley Solo Acoustic
+                    </SelectItem>
+                    <SelectItem value="The Jim Valley Project (Full Band)">
+                      The Jim Valley Project (Full Band)
+                    </SelectItem>
+                    <SelectItem value="Festival / Community Concert">
+                      Festival / Community Concert
+                    </SelectItem>
+                    <SelectItem value="House Concert / Private Event">
+                      House Concert / Private Event
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            />
           </div>
 
-          <label className="flex flex-col gap-xs">
-            <span className="font-label text-label-md text-deep-charcoal">Venue &amp; Location</span>
-            <input
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <div className="flex flex-col gap-xs">
+              <Label htmlFor="jv-date">Event Date</Label>
+              <Input id="jv-date" type="date" {...register('eventDate')} />
+            </div>
+            <div className="flex flex-col gap-xs">
+              <Label htmlFor="jv-audience">Est. Audience</Label>
+              <Input id="jv-audience" type="number" placeholder="150" {...register('audience')} />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-xs">
+            <Label htmlFor="jv-venue">Venue &amp; Location</Label>
+            <Input
+              id="jv-venue"
               type="text"
               placeholder="Venue name, City, State"
               {...register('venue')}
-              className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:outline-none focus:border-deep-charcoal"
             />
-          </label>
+          </div>
 
-          <label className="flex flex-col gap-xs">
-            <span className="font-label text-label-md text-deep-charcoal">Additional Message</span>
-            <textarea
+          <div className="flex flex-col gap-xs">
+            <Label htmlFor="jv-message">Additional Message</Label>
+            <Textarea
+              id="jv-message"
               rows={3}
               placeholder="Tell us about your event..."
               {...register('message')}
-              className="w-full rounded px-md py-md bg-warm-white border border-cream-border text-body-md text-deep-charcoal placeholder:text-light-on-surface-variant focus:outline-none focus:border-deep-charcoal"
             />
-          </label>
+          </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-md px-xl rounded-full bg-deep-charcoal text-on-deep-charcoal font-label text-label-lg"
-          >
+          <Button type="submit" disabled={isSubmitting} className="w-full">
             Send Booking Enquiry
-          </button>
+          </Button>
         </form>
 
         {/* Direct Contact */}

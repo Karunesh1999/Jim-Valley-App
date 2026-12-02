@@ -1,0 +1,17 @@
+{
+  "name": "Jim Valley & Rainbow Planet",
+  "short_name": "Jim Valley",
+  "description": "Adult folk-rock music & Rainbow Planet children's educational experiences.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF8",
+  "theme_color": "#202124",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

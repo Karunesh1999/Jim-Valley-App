@@ -9,7 +9,7 @@ export const jimValleyAssets = {
   // Branding & Artist Portraits
   signatureLogo: '/assets/jim-valley/branding/logo/jim-signature-1.webp',
   jvpLogo: '/assets/jim-valley/branding/logo/jim-valley-project-logo-2.webp',
-  heroPortrait: '/assets/jim-valley-with-acoustic-guitar-19b1e3ea7301.jpg',
+  heroPortrait: '/assets/jim-valley/jvp/photographs/1.webp',
   youngAndOldPiano: '/assets/jim-valley/albums/sit-upon-the-moon/jim-young-and-old.webp',
 
   // Biography & Historical Bands
@@ -42,7 +42,7 @@ export const jimValleyAssets = {
 export const rainbowPlanetAssets = {
   // Branding & Hero
   logoBlue: '/assets/rainbow-planet/branding/logos/rainbowplanet-blue.webp',
-  heroIllustration: '/assets/rainbow-planet-illustrated-rainbow-over--f1b920d6d9f3.jpg',
+  heroIllustration: '/assets/rainbow-planet/programs/school-assemblies/kids.webp',
 
   // Programs
   workshopPhoto: '/assets/rainbow-planet/programs/school-assemblies/workshop.webp',

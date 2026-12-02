@@ -6,7 +6,7 @@ Every screen in the React application consumes centralized, verified asset const
 
 | Screen | Route | Asset Constant(s) | File Path |
 |---|---|---|---|
-| Jim Valley Home | `/jim-valley` | `jimValleyAssets.heroPortrait`, `jimValleyAssets.hiddenGemsCover` | `/assets/jim-valley-with-acoustic-guitar-19b1e3ea7301.jpg`, `/assets/jim-valley/albums/hidden-gems/hidden-gems-front-final-728.webp` |
+| Jim Valley Home | `/jim-valley` | `jimValleyAssets.heroPortrait`, `jimValleyAssets.hiddenGemsCover` | `/assets/jim-valley/jvp/photographs/1.webp`, `/assets/jim-valley/albums/hidden-gems/hidden-gems-front-final-728.webp` |
 | Biography & Timeline | `/jim-valley/about` | `jimValleyAssets.raiders1966`, `jimValleyAssets.viceroysParkers`, `jimValleyAssets.shoestringOrchestra` | `/assets/jim-valley/artist/historical-bands/jim-raiders-1966.webp`, etc. |
 | The Jim Valley Project | `/jim-valley/jvp` | `jimValleyAssets.jvpBandPhoto`, `jimValleyAssets.jvpLogo` | `/assets/jim-valley/jvp/photographs/1.webp`, `/assets/jim-valley/branding/logo/jim-valley-project-logo-2.webp` |
 | Discography | `/jim-valley/music` | All 5 `jimValleyAssets.*Cover` | `/assets/jim-valley/albums/*/*.webp` |
@@ -21,7 +21,7 @@ Every screen in the React application consumes centralized, verified asset const
 
 | Screen | Route | Asset Constant(s) | File Path |
 |---|---|---|---|
-| Rainbow Planet Home | `/rainbow-planet` | `rainbowPlanetAssets.heroIllustration`, `rainbowPlanetAssets.rainbowDreamsCover` | `/assets/rainbow-planet-illustrated-rainbow-over--f1b920d6d9f3.jpg`, `/assets/rainbow-planet/products/cds/rainbowdreams-frontcover.webp` |
+| Rainbow Planet Home | `/rainbow-planet` | `rainbowPlanetAssets.heroIllustration`, `rainbowPlanetAssets.rainbowDreamsCover` | `/assets/rainbow-planet/programs/school-assemblies/kids.webp`, `/assets/rainbow-planet/products/cds/rainbowdreams-frontcover.webp` |
 | Programs Overview | `/rainbow-planet/programs` | `rainbowPlanetAssets.workshopPhoto` | `/assets/rainbow-planet/programs/school-assemblies/workshop.webp` |
 | Program Details | `/rainbow-planet/programs/:slug` | `rainbowPlanetAssets.workshopPhoto`, `schoolAssembliesKids`, `workshopsTeaching`, `familyConcertNight`, `conferenceBangkok` | `/assets/rainbow-planet/programs/*/*.webp` |
 | Kids Zone Home | `/rainbow-planet/kids-zone` | `rainbowPlanetAssets.coloringRainbowGarden` | `/assets/rainbow-garden-coloring-outline-8700ab212569.png` |

@@ -13,8 +13,8 @@ const buttonVariants = cva(
         lavender: 'bg-soft-lavender text-rainbow-purple border border-lavender-border hover:border-rainbow-purple',
       },
       size: {
-        default: 'py-md px-xl text-label-lg',
-        sm: 'py-xs px-lg text-label-md',
+        default: 'py-md px-xl text-[14px] leading-5 font-semibold',
+        sm: 'py-xs px-lg text-[12px] leading-4 font-semibold',
       },
     },
     defaultVariants: {

@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { AppShell } from '@/components/layout/AppShell';
 import { ContextualHeader } from '@/components/layout/ContextualHeader';
 import { Button } from '@/components/ui/button';
+import { DatePicker } from '@/components/ui/date-picker';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -164,11 +165,18 @@ export function SchoolProgramBookingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <div className="flex flex-col gap-xs">
               <Label htmlFor="rp-date">Preferred Date</Label>
-              <Input
-                id="rp-date"
-                type="date"
-                {...register('preferredDate')}
-                className="rounded-md bg-rp-warm-white border-lavender-border focus:border-rainbow-purple"
+              <Controller
+                control={control}
+                name="preferredDate"
+                render={({ field }) => (
+                  <DatePicker
+                    id="rp-date"
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder="Select preferred date"
+                    variant="rainbow-planet"
+                  />
+                )}
               />
             </div>
             <div className="flex flex-col gap-xs">

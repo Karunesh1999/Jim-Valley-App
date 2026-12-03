@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { AppShell } from '@/components/layout/AppShell';
 import { Button } from '@/components/ui/button';
+import { DatePicker } from '@/components/ui/date-picker';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -132,7 +133,18 @@ export function JimValleyBookingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
             <div className="flex flex-col gap-xs">
               <Label htmlFor="jv-date">Event Date</Label>
-              <Input id="jv-date" type="date" {...register('eventDate')} />
+              <Controller
+                control={control}
+                name="eventDate"
+                render={({ field }) => (
+                  <DatePicker
+                    id="jv-date"
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder="Select event date"
+                  />
+                )}
+              />
             </div>
             <div className="flex flex-col gap-xs">
               <Label htmlFor="jv-audience">Est. Audience</Label>

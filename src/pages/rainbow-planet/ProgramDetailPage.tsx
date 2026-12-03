@@ -4,7 +4,6 @@ import { AppShell } from '@/components/layout/AppShell';
 import { ContextualHeader } from '@/components/layout/ContextualHeader';
 import { EmptyState } from '@/components/shared/PageStates';
 import { PROGRAMS } from '@/data/programs';
-import { rainbowPlanetAssets } from '@/data/assets';
 
 export function ProgramDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -58,7 +57,7 @@ export function ProgramDetailPage() {
       <main className="flex-1 px-xl py-2xl pb-4xl flex flex-col gap-2xl">
         <div className="w-full aspect-video rounded-xl overflow-hidden border border-lavender-border bg-soft-lavender">
           <img
-            src={rainbowPlanetAssets.workshopPhoto}
+            src={program.image}
             alt={program.title}
             className="w-full h-full object-cover"
           />

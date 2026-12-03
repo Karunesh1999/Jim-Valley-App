@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { PROGRAMS, SCHOOL_TESTIMONIAL } from '@/data/programs';
-import { rainbowPlanetAssets } from '@/data/assets';
 import { cn } from '@/lib/utils';
 
 export function RainbowProgramsPage() {
@@ -9,19 +8,11 @@ export function RainbowProgramsPage() {
     <AppShell surface="rainbow-planet">
       <main className="flex-1 px-xl py-2xl pb-4xl flex flex-col gap-2xl">
         <section className="flex flex-col gap-md">
-          <div className="w-full aspect-video rounded-xl overflow-hidden border border-lavender-border bg-soft-lavender">
-            <img
-              src={rainbowPlanetAssets.workshopPhoto}
-              alt="Jim Valley leading a school music workshop"
-              className="w-full h-full object-cover"
-            />
-          </div>
+         
           <h1 className="font-playful text-playful-lg text-rainbow-purple">
             School &amp; Family Programs
           </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Cooperative adventures in singing, movement, creative writing, and art—explored across 20 countries on five continents.
-          </p>
+          
         </section>
 
         {/* Programs List */}
@@ -31,7 +22,15 @@ export function RainbowProgramsPage() {
               key={program.id}
               className={cn('rounded-xl p-lg flex flex-col gap-sm', program.tintClass)}
             >
-              <div className="flex items-center justify-between gap-sm">
+              <div className="w-full aspect-video rounded-lg overflow-hidden bg-rp-warm-white/60">
+                <img
+                  src={program.image}
+                  alt={program.title}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-sm pt-xs">
                 <h2
                   className={cn(
                     'font-playful text-playful-md',
@@ -53,22 +52,18 @@ export function RainbowProgramsPage() {
                   </span>
                 )}
               </div>
-              <p className="font-body text-body-md text-pretty">{program.description}</p>
-              <div className="flex items-center gap-lg pt-xs">
-                {program.ctaLabel && (
-                  <Link
-                    to={`/rainbow-planet/programs/booking?type=${encodeURIComponent(program.title)}`}
-                    className={cn(
-                      'font-label text-label-lg underline underline-offset-4',
-                      program.slug === 'school-assemblies' && 'text-rainbow-purple'
-                    )}
-                  >
-                    {program.ctaLabel}
-                  </Link>
-                )}
+              
+              {/* <p className="font-body text-body-md text-pretty">{program.description}</p> */}
+              <div className="flex flex-wrap items-center gap-sm pt-xs">
+                <Link
+                  to={`/rainbow-planet/programs/booking?type=${encodeURIComponent(program.title)}`}
+                  className="py-xs px-md rounded-full bg-rainbow-purple text-on-rainbow-purple font-label text-label-md hover:opacity-90 transition-opacity"
+                >
+                  {program.ctaLabel ?? 'Book Program'}
+                </Link>
                 <Link
                   to={`/rainbow-planet/programs/${program.slug}`}
-                  className="font-label text-label-md opacity-80 hover:opacity-100"
+                  className="py-xs px-md rounded-full bg-rp-warm-white text-deep-charcoal border border-lavender-border font-label text-label-md hover:border-rainbow-purple transition-colors"
                 >
                   Program Details
                 </Link>

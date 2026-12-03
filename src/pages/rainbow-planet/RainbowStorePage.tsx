@@ -138,12 +138,20 @@ export function RainbowStorePage() {
               <article
                 key={product.id}
                 className={cn(
-                  'rounded-xl p-lg flex items-center justify-between gap-md',
+                  'rounded-xl p-lg flex items-center gap-md',
                   product.tintClass
                 )}
               >
-                <div>
-                  <h3 className="font-playful text-playful-sm">{product.title}</h3>
+                {product.image && (
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    className="w-16 h-16 rounded-md object-cover shrink-0 bg-rp-warm-white/60"
+                    loading="lazy"
+                  />
+                )}
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-playful text-playful-sm truncate">{product.title}</h3>
                   <p className="font-body text-body-sm tabular-nums">{product.subtitle}</p>
                 </div>
                 <button

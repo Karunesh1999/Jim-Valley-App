@@ -76,6 +76,14 @@ export function JimValleyHomePage() {
         <section className="flex flex-col gap-md">
           <h2 className="font-headline text-headline-md text-deep-charcoal">The Jim Valley Project</h2>
           <article className="bg-warm-white rounded-md border border-cream-border p-lg flex flex-col gap-md">
+            <div className="w-full aspect-video rounded overflow-hidden bg-warm-cream border border-cream-border">
+              <img
+                src={jimValleyAssets.jvpBanner}
+                alt="The Jim Valley Project"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
             <p className="font-body text-body-md text-deep-charcoal text-pretty">
               Formed with Billy Odden, Russ Salton, and Peter Beresford—performing Jim&apos;s originals alongside classic rock &amp; four-part harmonies.
             </p>

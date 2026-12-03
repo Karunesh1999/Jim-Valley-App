@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { Search, ShoppingBag } from 'lucide-react';
 import { useBrandMode } from '@/contexts/BrandModeContext';
 import { useCart } from '@/contexts/CartContext';
-import { BrandModeSwitcher } from './BrandModeSwitcher';
 import { cn } from '@/lib/utils';
 
 export function AppHeader() {

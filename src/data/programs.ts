@@ -1,4 +1,5 @@
 import type { ProgramItem } from '@/types';
+import { rainbowPlanetAssets } from '@/data/assets';
 
 export const PROGRAMS: ProgramItem[] = [
   {
@@ -6,6 +7,7 @@ export const PROGRAMS: ProgramItem[] = [
     slug: 'school-assemblies',
     title: 'School Assemblies',
     badge: 'All Grades',
+    image: rainbowPlanetAssets.schoolAssembliesKids,
     description:
       'High-energy musical assemblies centering on friendship, self-esteem, diversity, and caring for our planet.',
     audience: 'Elementary & Middle School (K–6 / All Grades)',
@@ -28,6 +30,7 @@ export const PROGRAMS: ProgramItem[] = [
     slug: 'workshops',
     title: 'School Workshops',
     badge: '1 Day – 1 Week',
+    image: rainbowPlanetAssets.workshopsTeaching,
     description:
       'One-day programs include three 40–50 minute sessions by grade level, or week-long songwriting residencies.',
     audience: 'K–5 Classrooms & Grade-Level Groups',
@@ -49,6 +52,7 @@ export const PROGRAMS: ProgramItem[] = [
     id: 'family-concerts',
     slug: 'family-concerts',
     title: 'Family Concerts',
+    image: rainbowPlanetAssets.familyConcertNight,
     description:
       "Interactive musical adventures for the whole family blending Rainbow Planet originals with classic rock 'n roll.",
     audience: 'Families, Communities, Festivals & Performing Arts Centers',
@@ -69,6 +73,7 @@ export const PROGRAMS: ProgramItem[] = [
     id: 'school-adventures',
     slug: 'adventures',
     title: 'School Adventures & Conferences',
+    image: rainbowPlanetAssets.conferenceBangkok,
     description:
       '30+ years of stories from schools worldwide, plus keynote musical sessions for educational conferences.',
     audience: 'Educators, International Schools & Conferences',

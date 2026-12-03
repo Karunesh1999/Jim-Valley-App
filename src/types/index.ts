@@ -51,6 +51,7 @@ export interface ProgramItem {
   slug: string;
   title: string;
   badge?: string;
+  image: string;
   description: string;
   audience: string;
   duration?: string;

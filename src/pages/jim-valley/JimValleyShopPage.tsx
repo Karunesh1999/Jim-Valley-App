@@ -55,9 +55,7 @@ export function JimValleyShopPage() {
       <main className="flex-1 px-xl py-2xl pb-4xl flex flex-col gap-2xl">
         <section className="flex flex-col gap-xs">
           <h1 className="font-headline text-display-lg-mobile text-deep-charcoal">Music Shop</h1>
-          <p className="font-body text-body-md text-light-on-surface-variant">
-            Every CD is personally autographed by Jim Valley with free shipping.
-          </p>
+
         </section>
 
         {/* Special 3-CD Combo Offer */}
@@ -66,9 +64,7 @@ export function JimValleyShopPage() {
             <h2 className="font-headline text-headline-md">3-CD Bundle Offer</h2>
             <span className="font-label text-label-lg tabular-nums">$35.00</span>
           </div>
-          <p className="font-body text-body-sm">
-            Choose any 3 Adult Contemporary CDs—autographed by Jim, plus free postage.
-          </p>
+
           <button
             type="button"
             onClick={() => setBundleOpen((v) => !v)}

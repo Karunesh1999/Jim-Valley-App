@@ -72,7 +72,7 @@ export function AppHeader() {
         </div>
       </div>
 
-      <BrandModeSwitcher />
+      
     </header>
   );
 }

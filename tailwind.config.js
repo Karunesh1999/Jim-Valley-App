@@ -77,9 +77,9 @@ export default {
         '4xl': '48px',
       },
       fontFamily: {
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
-        headline: ['"Playfair Display"', 'Georgia', 'serif'],
-        playful: ['"Fredoka"', 'sans-serif'],
+        display: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
+        headline: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
+        playful: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
         body: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
         label: ['"Nunito Sans"', 'system-ui', 'sans-serif'],
       },

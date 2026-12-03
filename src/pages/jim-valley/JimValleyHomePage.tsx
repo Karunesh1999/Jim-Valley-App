@@ -21,9 +21,7 @@ export function JimValleyHomePage() {
             <h1 className="font-headline text-display-lg-mobile text-deep-charcoal text-balance">
               Songs of Love, Hope &amp; Northwest Rock
             </h1>
-            <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              American folk-rock singer-songwriter, multi-instrumentalist, and former guitarist of Paul Revere &amp; the Raiders.
-            </p>
+           
           </div>
           <div className="flex items-center gap-md">
             <Link
@@ -69,9 +67,7 @@ export function JimValleyHomePage() {
                 2025 Album
               </span>
               <h3 className="font-headline text-headline-md text-deep-charcoal">Hidden Gems</h3>
-              <p className="font-body text-body-sm text-light-on-surface-variant">
-                Retrospective 1975–2024 • Signed CD $15
-              </p>
+              
             </div>
           </Link>
         </section>

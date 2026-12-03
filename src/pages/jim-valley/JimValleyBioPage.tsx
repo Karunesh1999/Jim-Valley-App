@@ -38,9 +38,7 @@ export function JimValleyBioPage() {
           <h1 className="font-headline text-display-lg-mobile text-deep-charcoal text-balance">
             A Saga of Rock, Roll &amp; Rainbows
           </h1>
-          <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            From Pacific Northwest garage rock pioneer and Paul Revere &amp; the Raiders guitarist to Laurel Canyon songwriter and international children&apos;s educator.
-          </p>
+          
         </section>
 
         {/* Historical Band Photo */}
